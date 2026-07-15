@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design Tokens — single source of truth for the visual language.   */
+/*  Tailwind v4 reads these via @theme and generates utilities        */
+/*  (bg-navy, text-magenta, font-display, ease-out-expo, …).          */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Primary palette */
+  --color-navy: #12163d;
+  --color-royal: #8b3dff;
+  --color-magenta: #d54eff;
+
+  /* Secondary palette */
+  --color-lavender: #d8ccff;
+  --color-mist: #f5f5f7;
+  --color-ink: #3d3d3d;
+
+  /* Accent */
+  --color-electric: #4f8bff;
+
+  /* Semantic aliases */
+  --color-background: #ffffff;
+  --color-foreground: #12163d;
+  --color-muted: #6b6f8d;
+  --color-line: #e4e2ee;
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  /* Handwritten accent — the "Design is Divine" brand gesture */
+  --font-script: var(--font-caveat), "Caveat", cursive;
+
+  /* Fluid type scale — editorial headings */
+  --text-display-xl: clamp(3.5rem, 9vw, 9rem);
+  --text-display-lg: clamp(2.75rem, 6.5vw, 6rem);
+  --text-display-md: clamp(2rem, 4.5vw, 4rem);
+  --text-display-sm: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Spacing scale additions */
+  --spacing-section: clamp(6rem, 12vw, 11rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+
+  /* Motion — brand easing curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-brand: cubic-bezier(0.65, 0.05, 0, 1);
+
+  /* Radii */
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: initial; /* Lenis owns scrolling */
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" on, "cv01" on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-royal);
+  color: #ffffff;
+}
+
+/* Hide native cursor only when the custom cursor is active (set on <html>) */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
+  cursor: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editorial utilities                                                */
+/* ------------------------------------------------------------------ */
+
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+@utility text-display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Full-bleed editorial container */
+@utility container-edit {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+  max-width: 96rem;
+}
+
+@utility section-pad {
+  padding-block: var(--spacing-section);
+}
+
+/* Mask-reveal helper: children translate up from behind an overflow clip */
+@utility mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+/* Infinite marquee: track holds two identical halves, loops seamlessly */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessibility                                                      */
+/* ------------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--color-royal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
