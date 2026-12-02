@@ -5,6 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 import { PROJECTS, getAdjacentProjects, getProject } from "@/data/projects";
 import { Section } from "@/components/layout/Section";
 import { Badge } from "@/components/ui/Badge";
+import { Sticker } from "@/components/ui/Sticker";
+import { Tape } from "@/components/ui/Tape";
 import { ClipImage } from "@/components/motion/ClipImage";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -47,16 +49,16 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <article>
       {/* Case study header */}
-      <Section className="pt-44 md:pt-56">
+      <Section tone="ember" className="pt-40 md:pt-52">
         <Reveal>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="accent">{project.category}</Badge>
+            <Sticker tone="rose" tilt={-3}>{project.category}</Sticker>
             {project.tags.map((tag) => (
               <Badge key={tag}>{tag}</Badge>
             ))}
           </div>
         </Reveal>
-        <h1 className="text-display-xl mt-8 text-navy">
+        <h1 className="text-display-xl mt-8 text-cream">
           <TextReveal trigger="mount">{project.title}</TextReveal>
         </h1>
         <p className="text-display-sm mt-4 max-w-3xl text-muted">
@@ -76,7 +78,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-eyebrow text-muted">{label}</dt>
-                <dd className="mt-2 text-sm font-medium text-navy">{value}</dd>
+                <dd className="mt-2 text-sm font-medium text-cream">{value}</dd>
               </div>
             ))}
           </dl>
@@ -85,7 +87,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block text-sm font-medium text-royal underline-offset-4 hover:underline"
+              className="text-script-md mt-8 inline-block text-rose underline-offset-4 hover:underline"
             >
               View on Behance ↗
             </a>
@@ -94,20 +96,24 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </Section>
 
       {/* Hero image */}
-      <div className="container-edit">
-        <ClipImage
-          image={project.hero}
-          className="aspect-[16/9] w-full"
-          sizes="100vw"
-          priority
-        />
+      <div className="container-edit pt-6">
+        <div className="relative rounded-paper bg-cream p-2 shadow-(--shadow-paper) md:p-3">
+          <Tape className="-top-3 left-10 -rotate-6" />
+          <Tape className="-top-3 right-10 rotate-6" />
+          <ClipImage
+            image={project.hero}
+            className="aspect-[16/9] w-full rounded-[2px]"
+            sizes="100vw"
+            priority
+          />
+        </div>
       </div>
 
       {/* Overview */}
       <Section>
         <div className="grid gap-8 md:grid-cols-12">
-          <p className="text-eyebrow text-royal md:col-span-3">Overview</p>
-          <h2 className="text-display-sm max-w-3xl text-navy md:col-span-9">
+          <p className="text-eyebrow text-rose md:col-span-3">Overview</p>
+          <h2 className="text-display-sm max-w-3xl text-cream md:col-span-9">
             <TextReveal>{project.overview}</TextReveal>
           </h2>
         </div>
@@ -121,7 +127,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               {section.label}
             </p>
             <div className="md:col-span-9">
-              <h3 className="text-display-sm text-navy">
+              <h3 className="text-display-sm text-cream">
                 <TextReveal>{section.heading}</TextReveal>
               </h3>
               <div className="mt-6 max-w-2xl space-y-5">
@@ -151,7 +157,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       {/* Results */}
       {project.results && project.results.length > 0 && (
-        <Section tone="navy" className="py-24">
+        <Section tone="deep" className="py-24">
           <div className="grid gap-12 md:grid-cols-3">
             {project.results.map((result, i) => (
               <Reveal key={result.label} delay={i * 0.12}>
@@ -161,7 +167,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 >
                   {result.value}
                 </p>
-                <p className="mt-2 text-sm text-white/60">{result.label}</p>
+                <p className="mt-2 text-sm text-muted">{result.label}</p>
               </Reveal>
             ))}
           </div>
@@ -186,10 +192,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       {/* Reflection */}
       {project.reflection && (
-        <Section tone="mist">
+        <Section tone="ember">
           <div className="grid gap-8 md:grid-cols-12">
-            <p className="text-eyebrow text-royal md:col-span-3">Reflection</p>
-            <blockquote className="text-display-sm max-w-3xl text-navy md:col-span-9">
+            <p className="text-eyebrow text-rose md:col-span-3">Reflection</p>
+            <blockquote className="text-display-sm max-w-3xl text-cream md:col-span-9">
               <TextReveal>{project.reflection}</TextReveal>
             </blockquote>
           </div>
@@ -202,7 +208,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <p className="text-eyebrow text-muted">Next project</p>
           <Link
             href="/work"
-            className="text-sm font-medium text-navy underline-offset-4 hover:text-royal hover:underline"
+            className="text-sm font-medium text-cream underline-offset-4 hover:text-rose hover:underline"
           >
             All work
           </Link>

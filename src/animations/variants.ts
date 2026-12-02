@@ -63,3 +63,30 @@ export const pageTransition: Variants = {
     transition: { duration: 0.7, ease: EASE.outExpo },
   },
 };
+
+/**
+ * Something being set down on the table: rises, rotates a few degrees
+ * into place. Pair with a CSS tilt on the child for the resting angle.
+ */
+export const placeIn: Variants = {
+  hidden: { opacity: 0, y: 56, rotate: -4 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    transition: { duration: DURATION.slow, ease: EASE.outExpo },
+  },
+};
+
+/** Hand-drawn stroke drawing itself in (SVG pathLength — not clip-path). */
+export const drawIn: Variants = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: {
+    pathLength: 1,
+    opacity: 1,
+    transition: {
+      pathLength: { duration: DURATION.slow, ease: EASE.inOutQuart },
+      opacity: { duration: 0.01 },
+    },
+  },
+};

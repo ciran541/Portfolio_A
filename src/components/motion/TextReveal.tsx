@@ -1,12 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { createElement, type JSX } from "react";
+import { createElement, Fragment, type JSX } from "react";
 import { maskLineUp, staggerParent } from "@/animations/variants";
 import { STAGGER } from "@/constants/animation";
+import { parseEmphasis, stripEmphasis } from "@/lib/emphasis";
 import { cn } from "@/lib/utils";
 
 interface TextRevealProps {
+  /** Copy string; *word* renders as rose wonky italic (see lib/emphasis) */
   children: string;
   /** Rendered element — keeps the heading semantic while animating */
   as?: keyof JSX.IntrinsicElements;
@@ -29,10 +31,19 @@ export function TextReveal({
   delay = 0,
 }: TextRevealProps) {
   const reducedMotion = useReducedMotion();
-  const words = children.split(" ");
+  const words = parseEmphasis(children);
 
   if (reducedMotion) {
-    return createElement(as, { className }, children);
+    return createElement(
+      as,
+      { className },
+      words.map((w, i) => (
+        <span key={i} className={w.em ? "emph" : undefined}>
+          {w.text}
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      )),
+    );
   }
 
   const viewProps =
@@ -43,7 +54,7 @@ export function TextReveal({
   return (
     <motion.span
       role="text"
-      aria-label={children}
+      aria-label={stripEmphasis(children)}
       className={cn("inline", className)}
       initial="hidden"
       variants={staggerParent(STAGGER.tight)}
@@ -51,12 +62,17 @@ export function TextReveal({
       {...viewProps}
     >
       {words.map((word, i) => (
-        <span key={i} aria-hidden className="mask-line !inline-block align-bottom">
-          <motion.span variants={maskLineUp} className="inline-block">
-            {word}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
-        </span>
+        <Fragment key={i}>
+          {/* pb/-mb gives descenders and italic overhang room inside the mask */}
+          <span aria-hidden className="mask-line -mb-[0.12em] !inline-block pb-[0.12em] pr-[0.04em] align-bottom">
+            <motion.span variants={maskLineUp} className={cn("inline-block", word.em && "emph")}>
+              {word.text}
+            </motion.span>
+          </span>
+          {/* The space lives between masks: trailing spaces inside an
+              inline-block are collapsed, gluing words together */}
+          {i < words.length - 1 && " "}
+        </Fragment>
       ))}
     </motion.span>
   );

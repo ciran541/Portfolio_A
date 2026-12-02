@@ -110,3 +110,8 @@ export type CursorVariant =
   | "explore"
   | "drag"
   | "case-study";
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}

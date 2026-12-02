@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <!-- Illustrated avatar (placeholder until a real photo lands at this path).
+       Flat, warm palette: matches the site tokens (wine/oxblood ground,
+       rose sweater, butter accents). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#7A4040"/>
+      <stop offset="1" stop-color="#2F1212"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#E08A7A" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#E08A7A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A1510"/>
+      <stop offset="1" stop-color="#160D0A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <rect width="1000" height="1250" fill="url(#glow)"/>
+  <circle cx="500" cy="540" r="330" fill="#CB6161" opacity="0.28"/>
+
+  <!-- Designer's pen-tool curve, top left -->
+  <g fill="none" stroke="#F2E8E5" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <path d="M110 330 C 170 210, 260 200, 310 270"/>
+    <path d="M110 330 L 170 210" stroke-dasharray="2 10"/>
+    <path d="M310 270 L 260 200" stroke-dasharray="2 10"/>
+  </g>
+  <g fill="#F2E8E5" opacity="0.7">
+    <rect x="100" y="320" width="20" height="20" rx="2"/>
+    <rect x="300" y="260" width="20" height="20" rx="2"/>
+    <circle cx="170" cy="210" r="8"/>
+    <circle cx="260" cy="200" r="8"/>
+  </g>
+
+  <!-- Sparkles & dots -->
+  <path d="M790 210 C 792 246, 806 260, 842 262 C 806 264, 792 278, 790 314 C 788 278, 774 264, 738 262 C 774 260, 788 246, 790 210 Z" fill="#F4D58D"/>
+  <path d="M190 860 C 191 878, 198 885, 216 886 C 198 887, 191 894, 190 912 C 189 894, 182 887, 164 886 C 182 885, 189 878, 190 860 Z" fill="#F4D58D" opacity="0.85"/>
+  <circle cx="842" cy="760" r="7" fill="#F2E8E5" opacity="0.6"/>
+  <circle cx="870" cy="800" r="4" fill="#F2E8E5" opacity="0.45"/>
+  <path d="M760 430 C 772 418, 784 442, 796 430 S 820 418, 832 430" fill="none" stroke="#F2E8E5" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Hair, back layer -->
+  <path d="M300 1250 C 262 980, 272 740, 318 590 C 352 400, 432 318, 520 316 C 640 318, 714 410, 708 590 C 722 760, 736 990, 714 1250 Z" fill="url(#hair)"/>
+
+  <!-- Sweater -->
+  <path d="M188 1250 C 196 1010, 290 850, 432 800 C 470 830, 530 830, 568 800 C 710 850, 804 1010, 812 1250 Z" fill="#CB6161"/>
+  <path d="M250 1250 C 258 1080, 300 980, 352 930" fill="none" stroke="#A84848" stroke-width="6" stroke-linecap="round"/>
+  <path d="M750 1250 C 742 1080, 700 980, 648 930" fill="none" stroke="#A84848" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <path d="M452 650 L 452 790 C 470 826, 530 826, 548 790 L 548 650 Z" fill="#C88466"/>
+  <path d="M452 700 C 478 730, 522 730, 548 700 L 548 660 L 452 660 Z" fill="#A86A50" opacity="0.6"/>
+
+  <!-- Collar (cream tee peeking out) -->
+  <path d="M424 802 C 456 856, 544 856, 576 802 C 560 834, 532 846, 500 846 C 468 846, 440 834, 424 802 Z" fill="#F2E8E5"/>
+
+  <!-- Pencil tucked behind the ear: drawn before ear & face so its
+       lower end disappears behind them -->
+  <g transform="translate(628 540) rotate(32)">
+    <rect x="-12" y="-250" width="24" height="250" rx="3" fill="#F4D58D"/>
+    <rect x="-12" y="-250" width="24" height="24" fill="#CB6161"/>
+    <rect x="-12" y="-226" width="24" height="8" fill="#B58B8B"/>
+    <path d="M-4 -250 L -4 0" stroke="#E2BE6A" stroke-width="3"/>
+  </g>
+
+  <!-- Ears + earrings -->
+  <ellipse cx="368" cy="548" rx="20" ry="32" fill="#C88466"/>
+  <ellipse cx="632" cy="548" rx="20" ry="32" fill="#C88466"/>
+  <circle cx="366" cy="600" r="11" fill="#F4D58D"/>
+  <circle cx="634" cy="600" r="11" fill="#F4D58D"/>
+
+  <!-- Face -->
+  <ellipse cx="500" cy="530" rx="134" ry="164" fill="#D99A7C"/>
+
+  <!-- Hair, front: side-swept fringe -->
+  <path d="M360 536 C 340 410, 406 334, 502 330 C 606 326, 668 400, 642 540 C 628 466, 596 418, 548 398 C 508 452, 436 486, 360 536 Z" fill="url(#hair)"/>
+  <path d="M548 398 C 590 420, 622 460, 636 512" fill="none" stroke="#3A2018" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+
+  <!-- Brows -->
+  <path d="M424 492 Q 448 478 474 488" fill="none" stroke="#2A1510" stroke-width="7" stroke-linecap="round"/>
+  <path d="M526 488 Q 552 478 576 492" fill="none" stroke="#2A1510" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Eyes: closed and smiling -->
+  <path d="M430 540 Q 452 520 474 540" fill="none" stroke="#2A1510" stroke-width="7" stroke-linecap="round"/>
+  <path d="M526 540 Q 548 520 570 540" fill="none" stroke="#2A1510" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Nose -->
+  <path d="M500 566 Q 492 594 506 600" fill="none" stroke="#A86A50" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="428" cy="602" rx="28" ry="15" fill="#CB6161" opacity="0.45"/>
+  <ellipse cx="572" cy="602" rx="28" ry="15" fill="#CB6161" opacity="0.45"/>
+
+  <!-- Smile -->
+  <path d="M462 628 Q 500 662 538 628" fill="none" stroke="#7A2E2E" stroke-width="8" stroke-linecap="round"/>
+</svg>

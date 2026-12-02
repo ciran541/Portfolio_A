@@ -4,8 +4,12 @@ import { cn } from "@/lib/utils";
 interface SectionProps {
   children: ReactNode;
   id?: string;
-  /** Full-bleed background tone behind the contained content */
-  tone?: "white" | "mist" | "navy";
+  /**
+   * Full-bleed ground behind the content. `plain` shows the page's cocoa;
+   * `ember` / `ember-rev` are warm vertical gradients; `deep` sinks to
+   * espresso; `paper` is cream notebook paper with dark ink.
+   */
+  tone?: "plain" | "ember" | "ember-rev" | "deep" | "paper";
   className?: string;
   containerClassName?: string;
 }
@@ -18,7 +22,7 @@ interface SectionProps {
 export function Section({
   children,
   id,
-  tone = "white",
+  tone = "plain",
   className,
   containerClassName,
 }: SectionProps) {
@@ -27,8 +31,10 @@ export function Section({
       id={id}
       className={cn(
         "section-pad",
-        tone === "mist" && "bg-mist",
-        tone === "navy" && "bg-navy text-white",
+        tone === "ember" && "bg-ember",
+        tone === "ember-rev" && "bg-ember-rev",
+        tone === "deep" && "bg-deep",
+        tone === "paper" && "relative bg-notebook text-bark",
         className,
       )}
     >

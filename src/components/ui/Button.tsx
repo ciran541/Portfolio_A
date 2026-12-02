@@ -31,10 +31,11 @@ const base =
   "transition-colors duration-500 ease-out-expo whitespace-nowrap";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-navy text-white hover:bg-royal",
+  primary:
+    "bg-cream text-bark shadow-(--shadow-sticker) hover:bg-rose hover:text-cream",
   outline:
-    "border border-navy/20 text-navy hover:border-royal hover:bg-royal hover:text-white",
-  ghost: "text-navy hover:text-royal px-0",
+    "border border-cream/25 text-cream hover:border-cream hover:bg-cream hover:text-bark",
+  ghost: "text-cream hover:text-rose px-0",
 };
 
 const sizes: Record<ButtonSize, string> = {

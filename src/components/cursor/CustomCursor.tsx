@@ -9,17 +9,17 @@ import { cn } from "@/lib/utils";
 
 const LABELS: Record<CursorVariant, string> = {
   default: "",
-  view: "View",
-  open: "Open",
-  explore: "Explore",
-  drag: "Drag",
-  "case-study": "Case Study",
+  view: "peek ✦",
+  open: "open",
+  explore: "let's go",
+  drag: "drag me",
+  "case-study": "read it",
 };
 
 /**
- * Premium custom cursor: a small dot that trails the pointer and
- * expands into a labelled pill over interactive surfaces
- * (VIEW / OPEN / EXPLORE / DRAG / CASE STUDY).
+ * Custom cursor: a small cream dot that trails the pointer and swells
+ * into a rose blob with a handwritten label over interactive surfaces
+ * ("peek ✦", "drag me", "read it"…).
  *
  * - Position runs on gsap.quickTo → no React re-render per mousemove.
  * - Renders nothing on touch devices or with reduced motion, and the
@@ -36,11 +36,19 @@ export function CustomCursor() {
     const el = cursorRef.current;
     if (!el || !enabled) return;
 
-    document.documentElement.classList.add("has-custom-cursor");
     const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "expo.out" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "expo.out" });
 
+    // Hide the native cursor only once ours is actually tracking the
+    // pointer — if anything fails before that, the system cursor stays.
+    let shown = false;
     const onMove = (e: MouseEvent) => {
+      if (!shown) {
+        shown = true;
+        gsap.set(el, { x: e.clientX, y: e.clientY, autoAlpha: 1 });
+        document.documentElement.classList.add("has-custom-cursor");
+        return;
+      }
       xTo(e.clientX);
       yTo(e.clientY);
     };
@@ -62,19 +70,26 @@ export function CustomCursor() {
     <div
       ref={cursorRef}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-1/2 -translate-y-1/2"
+      style={{ visibility: "hidden", opacity: 0 }}
+      className={cn(
+        "pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-1/2 -translate-y-1/2",
+        // Difference blend keeps the idle dot visible on dark grounds AND
+        // on cream paper. Must sit on this outer layer: blending is scoped
+        // to the stacking context this fixed element creates.
+        !active && "mix-blend-difference",
+      )}
     >
       <div
         className={cn(
           "flex items-center justify-center rounded-full transition-all duration-500 ease-out-expo",
           active
-            ? "h-20 w-20 bg-royal/95 backdrop-blur-sm"
-            : "h-3 w-3 bg-navy",
+            ? "h-24 w-24 -rotate-6 bg-rose/95 shadow-(--shadow-sticker)"
+            : "h-4 w-4 bg-white",
         )}
       >
         <span
           className={cn(
-            "text-eyebrow select-none whitespace-nowrap text-[0.6rem] text-white transition-opacity duration-300",
+            "select-none whitespace-nowrap font-script text-xl leading-none text-cream transition-opacity duration-300",
             active ? "opacity-100 delay-150" : "opacity-0",
           )}
         >

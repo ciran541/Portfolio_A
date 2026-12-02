@@ -13,9 +13,9 @@ export function Badge({ children, tone = "neutral", className }: BadgeProps) {
     <span
       className={cn(
         "inline-flex items-center rounded-pill px-3.5 py-1.5 text-xs font-medium tracking-wide",
-        tone === "neutral" && "bg-mist text-ink",
-        tone === "accent" && "bg-lavender/60 text-navy",
-        tone === "inverse" && "bg-white/10 text-white backdrop-blur-sm",
+        tone === "neutral" && "border border-line bg-white/[0.03] text-blush",
+        tone === "accent" && "bg-rose/15 text-rose",
+        tone === "inverse" && "bg-espresso/70 text-cream backdrop-blur-sm",
         className,
       )}
     >

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/constants/site";
+import { tiltAt } from "@/constants/animation";
+import { ABOUT } from "@/data/home";
 import { SKILL_GROUPS } from "@/data/skills";
-import { TESTIMONIALS } from "@/data/testimonials";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
+import { Sticker } from "@/components/ui/Sticker";
 import { Button } from "@/components/ui/Button";
-import { ClipImage } from "@/components/motion/ClipImage";
+import { Polaroid } from "@/components/ui/Polaroid";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { Doodle } from "@/components/doodles/Doodle";
+import { TestimonialsRail } from "@/components/sections/home/TestimonialsRail";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
@@ -22,90 +25,67 @@ export const metadata: Metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <>
-      <Section className="pt-44 md:pt-56">
-        <div className="grid items-start gap-14 md:grid-cols-12">
+      <Section tone="ember" className="pt-40 md:pt-52">
+        <div className="grid items-center gap-16 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="text-eyebrow mb-6 text-royal">
-              <TextReveal trigger="mount">About</TextReveal>
-            </p>
-            <h1 className="text-display-lg text-navy">
+            <Reveal>
+              <p className="text-script-md mb-4 -rotate-2 text-rose">{ABOUT.note}</p>
+            </Reveal>
+            <h1 className="text-display-lg text-cream">
               <TextReveal trigger="mount" delay={0.1}>
-                A designer who thinks in experiences, not interfaces
+                {ABOUT.title}
               </TextReveal>
             </h1>
             <Reveal delay={0.45} className="mt-10 max-w-xl space-y-5">
-              <p className="text-lg leading-relaxed text-muted">
-                Placeholder bio. {SITE.name} designs across the full spectrum —
-                products, brands, dashboards and campaigns — with one belief
-                holding it together: {SITE.tagline.toLowerCase()}.
-              </p>
-              <p className="leading-relaxed text-muted">
-                Placeholder bio continued. Every project begins with questions,
-                proceeds through evidence, and ends with something people can
-                feel. Replace this copy with the real story.
-              </p>
+              {ABOUT.bio.map((paragraph) => (
+                <p key={paragraph} className="text-lg leading-relaxed text-muted">
+                  {paragraph}
+                </p>
+              ))}
             </Reveal>
-            <Reveal delay={0.6} className="mt-10">
+            <Reveal delay={0.6} className="mt-10 flex flex-wrap items-center gap-8">
               <Button href={`mailto:${SITE.email}`} arrow>
-                Get in touch
+                {ABOUT.cta}
               </Button>
+              <span className="text-script-lg -rotate-3 text-blush">{ABOUT.signature}</span>
             </Reveal>
           </div>
-          <div className="md:col-span-5">
-            <ClipImage
-              image={{ src: "/images/profile.svg", alt: `Portrait of ${SITE.name}` }}
-              className="aspect-[4/5] w-full"
-              sizes="(max-width: 768px) 100vw, 40vw"
+          <div className="relative mx-auto w-[78%] max-w-sm md:col-span-5 md:w-full">
+            <Polaroid
+              image={{ src: "/images/avatar.svg", alt: `Illustrated avatar of ${SITE.name}` }}
+              caption={ABOUT.portraitCaption}
+              tilt={-3}
               priority
             />
+            <Doodle shape="sparkle" filled trigger="mount" delay={1} className="absolute -right-6 -top-6 h-10 w-10 animate-sway text-butter" />
           </div>
         </div>
       </Section>
 
-      <Section tone="mist">
-        <SectionHeading
-          eyebrow="Capabilities"
-          title="What I bring to the table"
-        />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-card bg-line md:grid-cols-2">
+      <Section tone="ember-rev">
+        <SectionHeading eyebrow={ABOUT.skillsNote} title={ABOUT.skillsTitle} />
+        <div className="mt-16 grid gap-10 md:grid-cols-2">
           {SKILL_GROUPS.map((group, i) => (
-            <div key={group.title} className="bg-white">
-              <Reveal delay={i * 0.08} className="h-full p-8 md:p-10">
-                <h3 className="font-display text-xl font-medium text-navy">
-                  {group.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted">{group.description}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <Badge key={skill}>{skill}</Badge>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHeading eyebrow="Kind Words" title="What collaborators say" />
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.1} className="flex h-full flex-col rounded-card bg-mist p-8">
-              <blockquote className="flex-1 leading-relaxed text-navy">
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
-              <footer className="mt-8">
-                <p className="font-display text-sm font-semibold text-navy">
-                  {t.name}
-                </p>
-                <p className="mt-0.5 text-xs text-muted">
-                  {t.role}, {t.company}
-                </p>
-              </footer>
+            <Reveal
+              key={group.title}
+              delay={i * 0.08}
+              className="h-full rounded-card border border-dashed border-line p-8 md:p-10"
+            >
+              <h3 className="font-display text-2xl text-cream">{group.title}</h3>
+              <p className="mt-2 text-muted">{group.description}</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                {group.skills.map((skill, s) => (
+                  <Sticker key={skill} tone={i % 2 === 0 ? "cream" : "rose"} tilt={tiltAt(s + i) * 1.5} size="sm">
+                    {skill}
+                  </Sticker>
+                ))}
+              </div>
             </Reveal>
           ))}
         </div>
       </Section>
+
+      <TestimonialsRail />
     </>
   );
 }

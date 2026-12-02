@@ -36,3 +36,16 @@ export const LENIS_OPTIONS = {
   touchMultiplier: 1.5,
   smoothWheel: true,
 } as const;
+
+/**
+ * Hand-placed tilts (degrees). Cycled by index so nothing sits
+ * perfectly square — deterministic, so server and client agree.
+ */
+export const TILTS = [-1.5, 1, -0.75, 1.25, -1, 0.75] as const;
+export const tiltAt = (i: number) => TILTS[i % TILTS.length];
+
+/** Springs for pointer-follow and drag — heavily damped: no bounce. */
+export const SPRING = {
+  drift: { stiffness: 60, damping: 22, mass: 0.6 },
+  settle: { stiffness: 260, damping: 32 },
+} as const;

@@ -75,6 +75,6 @@ Visit `/work/<slug>`. The card also appears automatically on `/work` (and the ho
 
 Once real projects are in, delete the placeholder entries from `projects.ts` and their folders under `public/images/projects/`. Also replace:
 
-- `public/images/profile.svg` → your real portrait (update the path in `src/app/about/page.tsx` if the extension changes)
+- `public/images/avatar.svg` → your real portrait (update the path in `src/app/about/page.tsx` if the extension changes)
 - `src/constants/site.ts` → production domain, confirmed email, exact Behance/LinkedIn URLs
 - `src/data/testimonials.ts`, `skills.ts`, `process.ts` → real copy

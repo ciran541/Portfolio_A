@@ -4,13 +4,15 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE } from "@/constants/animation";
 import { SITE } from "@/constants/site";
+import { PRELOADER } from "@/data/home";
+import { Doodle } from "@/components/doodles/Doodle";
 
 /**
- * Loading experience: a minimal counter climbs to 100 while the brand
- * phrase reveals, then the whole panel exits with an upward wipe.
- * Shown once per session (sessionStorage) and skipped entirely for
- * reduced-motion users. All state updates happen inside rAF callbacks,
- * so the mount effect itself stays synchronous-setState-free.
+ * Loading moment: the tagline is "written" in handwriting and
+ * underlined by hand while a tally climbs to 100, then the panel lifts
+ * away. Shown once per session (sessionStorage) and skipped entirely
+ * for reduced-motion users. State updates happen inside rAF callbacks,
+ * so the mount effect stays synchronous-setState-free.
  */
 export function Preloader() {
   const [visible, setVisible] = useState(false);
@@ -42,7 +44,7 @@ export function Preloader() {
         exitTimer = setTimeout(() => {
           setVisible(false);
           document.documentElement.style.overflow = "";
-        }, 350);
+        }, 400);
       }
     };
     frame = requestAnimationFrame(tick);
@@ -59,30 +61,47 @@ export function Preloader() {
       {visible && (
         <motion.div
           key="preloader"
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-navy text-white"
+          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-cocoa"
           exit={{
             y: "-100%",
             transition: { duration: 0.9, ease: EASE.inOutQuart },
           }}
           aria-hidden
         >
-          <div className="mask-line">
-            <motion.p
-              initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 1, ease: EASE.outExpo, delay: 0.15 }}
-              className="text-display-sm text-lavender"
-            >
-              {SITE.tagline}
-            </motion.p>
+          <div className="relative">
+            <div className="mask-line pb-2">
+              <motion.p
+                initial={{ y: "110%", rotate: 4 }}
+                animate={{ y: "0%", rotate: -2 }}
+                transition={{ duration: 1, ease: EASE.outExpo, delay: 0.15 }}
+                className="text-script-lg px-4 text-cream"
+              >
+                {SITE.tagline.toLowerCase()}
+              </motion.p>
+            </div>
+            <Doodle
+              shape="underline"
+              trigger="mount"
+              delay={0.7}
+              strokeWidth={4}
+              className="absolute -bottom-3 left-2 h-5 w-[calc(100%-1rem)] text-rose"
+            />
           </div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-10 text-sm text-muted"
+          >
+            {PRELOADER.message}
+          </motion.p>
           <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-eyebrow absolute bottom-10 right-10 tabular-nums text-white/60"
+            className="text-script-md absolute bottom-8 right-10 tabular-nums text-blush"
           >
-            {String(count).padStart(3, "0")}%
+            {count}%
           </motion.span>
         </motion.div>
       )}

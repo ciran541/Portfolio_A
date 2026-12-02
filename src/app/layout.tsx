@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Inter, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Fraunces } from "next/font/google";
 import { SITE } from "@/constants/site";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CursorProvider } from "@/components/providers/CursorProvider";
@@ -9,14 +9,17 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Display serif with "soft" and "wonky" axes — the warmth in the headings
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -63,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
+      className={`${fraunces.variable} ${bricolage.variable} ${caveat.variable}`}
     >
       <body>
         <CursorProvider>

@@ -10,9 +10,9 @@ import { useCursorHover } from "@/components/providers/CursorProvider";
 import { cn } from "@/lib/utils";
 
 /**
- * Minimal floating navigation. Transparent over the page top,
- * condenses into a frosted pill once scrolling begins. The mobile
- * menu is a full-screen navy overlay with staggered link reveals.
+ * Floating navigation: a handwritten signature for the logo, links
+ * that condense into a dark frosted pill once scrolling begins. The
+ * mobile menu is a full-screen warm overlay with staggered reveals.
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -47,11 +47,17 @@ export function Header() {
             <Link
               href="/"
               {...linkCursor}
-              className="font-display text-lg font-semibold tracking-tight text-navy"
+              className={cn(
+                "relative z-[110] inline-block -rotate-3 rounded-pill font-script text-3xl font-bold leading-none text-cream transition-all duration-500 ease-out-expo hover:rotate-0",
+                // Once content scrolls beneath, the signature gets its own frosted backing
+                scrolled && !menuOpen
+                  ? "border border-line bg-espresso/75 px-4 py-1.5 shadow-(--shadow-sticker) backdrop-blur-md"
+                  : "border border-transparent px-0 py-1.5",
+              )}
               onClick={() => setMenuOpen(false)}
             >
               {SITE.shortName}
-              <span className="text-royal">.</span>
+              <span className="text-rose">.</span>
             </Link>
           </Magnetic>
 
@@ -61,7 +67,7 @@ export function Header() {
             className={cn(
               "hidden items-center gap-1 rounded-pill px-2 py-1.5 transition-all duration-500 ease-out-expo md:flex",
               scrolled
-                ? "border border-line bg-white/80 shadow-[0_8px_32px_rgba(18,22,61,0.08)] backdrop-blur-md"
+                ? "border border-line bg-espresso/75 shadow-(--shadow-sticker) backdrop-blur-md"
                 : "border border-transparent bg-transparent",
             )}
           >
@@ -70,7 +76,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 {...linkCursor}
-                className="rounded-pill px-4 py-2 text-sm font-medium text-navy transition-colors duration-300 hover:bg-mist hover:text-royal"
+                className="rounded-pill px-4 py-2 text-sm font-medium text-blush transition-colors duration-300 hover:bg-white/5 hover:text-rose"
               >
                 {link.label}
               </Link>
@@ -78,7 +84,7 @@ export function Header() {
             <Link
               href="/#contact"
               {...linkCursor}
-              className="ml-1 rounded-pill bg-navy px-4 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-royal"
+              className="ml-1 rounded-pill bg-cream px-4 py-2 text-sm font-semibold text-bark transition-colors duration-300 hover:bg-rose hover:text-cream"
             >
               Let&apos;s talk
             </Link>
@@ -90,19 +96,24 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
-            className="relative z-[110] flex h-11 w-11 items-center justify-center md:hidden"
+            className={cn(
+              "relative z-[110] flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo md:hidden",
+              scrolled && !menuOpen
+                ? "border-line bg-espresso/75 shadow-(--shadow-sticker) backdrop-blur-md"
+                : "border-transparent",
+            )}
           >
             <span className="relative block h-3 w-6">
               <span
                 className={cn(
                   "absolute left-0 top-0 h-[2px] w-full rounded bg-current transition-all duration-400 ease-out-expo",
-                  menuOpen ? "top-1/2 -translate-y-1/2 rotate-45 text-white" : "text-navy",
+                  menuOpen ? "top-1/2 -translate-y-1/2 rotate-45 text-cream" : "text-cream",
                 )}
               />
               <span
                 className={cn(
                   "absolute bottom-0 left-0 h-[2px] w-full rounded bg-current transition-all duration-400 ease-out-expo",
-                  menuOpen ? "bottom-1/2 translate-y-1/2 -rotate-45 text-white" : "text-navy",
+                  menuOpen ? "bottom-1/2 translate-y-1/2 -rotate-45 text-cream" : "text-cream",
                 )}
               />
             </span>
@@ -119,7 +130,7 @@ export function Header() {
             animate={{ y: "0%" }}
             exit={{ y: "-100%" }}
             transition={{ duration: 0.7, ease: EASE.inOutQuart }}
-            className="fixed inset-0 z-[105] flex flex-col justify-end bg-navy px-6 pb-14 md:hidden"
+            className="fixed inset-0 z-[105] flex flex-col justify-end bg-ember-rev px-6 pb-14 md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-2">
               {NAV_LINKS.map((link, i) => (
@@ -138,7 +149,7 @@ export function Header() {
                     <Link
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="text-display-md block text-white transition-colors hover:text-magenta"
+                      className="text-display-md block text-cream transition-colors hover:text-rose"
                     >
                       {link.label}
                     </Link>
@@ -151,9 +162,9 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ delay: 0.6, duration: 0.5 }}
-              className="text-eyebrow mt-10 text-lavender/70"
+              className="text-script-md mt-10 -rotate-2 text-rose"
             >
-              {SITE.tagline}
+              {SITE.tagline.toLowerCase()}.
             </motion.p>
           </motion.div>
         )}
