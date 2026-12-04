@@ -40,8 +40,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/", // TODO: replace with exact profile URL
-    handle: "Aishwarya K",
+    href: "https://www.linkedin.com/in/aishwaryavel/",
+    handle: "aishwaryavel",
   },
   {
     label: "Instagram",
